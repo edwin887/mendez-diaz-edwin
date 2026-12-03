@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navidad Mágica 🎄</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at top, #176b43, #063522 65%, #021c13);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Fondo */
+
+.fondo {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.nieve {
+    position: absolute;
+    top: -30px;
+    color: white;
+    animation: caer linear infinite;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Luces */
+
+.cable {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 10;
+}
+
+.cable span {
+    width: 14px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffe600;
+    box-shadow: 0 0 15px #ffe600;
+    animation: parpadear 1s infinite alternate;
+}
+
+.cable span:nth-child(2n) {
+    background: #ff2222;
+    box-shadow: 0 0 15px red;
+    animation-delay: .5s;
+}
+
+.cable span:nth-child(3n) {
+    background: #00eaff;
+    box-shadow: 0 0 15px cyan;
+    animation-delay: .8s;
+}
+
+@keyframes parpadear {
+    from { opacity: .3; }
+    to { opacity: 1; transform: scale(1.3); }
+}
+
+/* Escenario */
+
+.contenedor {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 600px;
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.titulo {
+    color: #fff2b0;
+    font-size: 30px;
+    text-shadow: 0 0 15px gold;
+    animation: brillo 2s infinite alternate;
+}
+
+@keyframes brillo {
+    to { text-shadow: 0 0 30px #ffd700; }
+}
+
+.subtitulo {
+    color: white;
+    font-size: 16px;
+}
+
+/* Decoración */
+
+.decoraciones {
+    font-size: 30px;
+    margin: 15px 0;
+    animation: flotar 3s infinite alternate;
+}
+
+@keyframes flotar {
+    to { transform: translateY(-8px); }
+}
+
+.arbol {
+    font-size: 65px;
+    margin: 5px;
+    filter: drop-shadow(0 0 15px gold);
+}
+
+/* Sobre */
+
+.sobre {
+    position: relative;
+    width: 310px;
+    height: 210px;
+    margin: 100px auto 35px;
+    perspective: 1000px;
+    background: #a00018;
+    border-radius: 10px;
+    box-shadow: 0 0 30px #ffcc33;
+}
+
+.base {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,#e51b35,#8d0018);
+    border-radius: 10px;
+    z-index: 2;
+}
+
+.lado {
+    position: absolute;
+    inset: 0;
+    background: #ff5263;
+    clip-path: polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+    border-radius: 10px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.tapa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 155px solid transparent;
+    border-right: 155px solid transparent;
+    border-top: 125px solid #ff8290;
+    transform-origin: top;
+    transition: .8s;
+    z-index: 6;
+}
+
+.sobre.abierto .tapa {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+/* Moño */
+
+.mono {
+    position: absolute;
+    top: 60px;
+    left: 127px;
+    font-size: 50px;
+    z-index: 5;
+    transition: .4s;
+    pointer-events: none;
+}
+
+.sobre.abierto .mono {
+    opacity: 0;
+}
+
+/* Carta */
+
+.carta {
+    position: absolute;
+    width: 290px;
+    height: 190px;
+    bottom: 5px;
+    left: 10px;
+    background: linear-gradient(#fffef2,#fff0cb);
+    border: 5px double #c49a35;
+    border-radius: 12px;
+    padding: 18px;
+    overflow-y: auto;
+    opacity: 0;
+    z-index: 4;
+    transition: all 1s ease;
+}
+
+.sobre.abierto .carta {
+    height: 420px;
+    bottom: 35px;
+    opacity: 1;
+    z-index: 7;
+}
+
+.carta h2 {
+    color: #b20e22;
+    font-size: 23px;
+}
+
+.carta p {
+    color: #315a37;
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+.detalles {
+    background: #e4f1dc;
+    border: 2px dashed #b58b29;
+    border-radius: 12px;
+    padding: 10px;
+    margin: 12px 0;
+}
+
+.carta h3 {
+    color: #bd182b;
+}
+
+/* Botón */
+
+button {
+    background: linear-gradient(45deg,#ffd700,#fff1a3);
+    color: #8b0018;
+    padding: 15px 27px;
+    border-radius: 30px;
+    border: 3px solid white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px gold;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: white;
+}
+
+/* Esquinas */
+
+.adornos {
+    position: fixed;
+    font-size: 38px;
+    z-index: 1;
+    animation: flotar 3s infinite alternate;
+    pointer-events: none;
+}
+
+.a1 { top: 40px; left: 10px; }
+.a2 { top: 40px; right: 10px; }
+.a3 { bottom: 15px; left: 10px; }
+.a4 { bottom: 15px; right: 10px; }
+
+/* Confeti */
+
+.confeti {
+    position: fixed;
+    top: -20px;
+    z-index: 20;
+    pointer-events: none;
+    animation: explosion linear forwards;
+}
+
+@keyframes explosion {
+    to {
+        transform: translateY(110vh) rotate(900deg);
+        opacity: 0;
+    }
+}
+
+.mensaje {
+    color: white;
+    text-shadow: 0 0 10px gold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="fondo" id="fondo"></div>
+
+<!-- Luces navideñas -->
+
+<div class="cable">
+<span></span><span></span><span></span>
+<span></span><span></span><span></span>
+<span></span><span></span><span></span>
+<span></span><span></span><span></span>
+</div>
+
+<!-- Adornos -->
+
+<div class="adornos a1">🎅🏻</div>
+<div class="adornos a2">🔔</div>
+<div class="adornos a3">🎁</div>
+<div class="adornos a4">🦌</div>
+
+<div class="contenedor">
+
+    <div class="decoraciones">
+        ⭐ 🎄 ❄️ 🎄 ⭐
+    </div>
+
+    <h1 class="titulo">
+        ¡MAGIA DE NAVIDAD! 🎄
+    </h1>
+
+    <p class="subtitulo">
+        Una invitación muy especial te está esperando...
+    </p>
+
+    <div class="arbol">
+        🎄
+    </div>
+
+    <div class="decoraciones">
+        🎁 🍬 🔔 🧦 🍭 🎁
+    </div>
+
+    <!-- SOBRE -->
+
+    <div class="sobre" id="sobre">
+
+        <div class="base"></div>
+
+        <div class="carta">
+
+            <div style="font-size:30px">
+                🎄 ⭐ 🎅🏻 ⭐ 🎄
+            </div>
+
+            <h2>🎁 ¡ESTÁS INVITADO! 🎁</h2>
+
+            <p>
+                ¡HO HO HO! 🎅🏻
+            </p>
+
+            <p>
+                La Navidad está aquí y queremos
+                compartir contigo una noche llena
+                de alegría, amor, regalos y felicidad.
+            </p>
+
+            <p>
+                Nos encantaría que formaras parte
+                de esta celebración tan especial.
+            </p>
+
+            <div class="detalles">
+                <p>📅 <b>Fecha:</b> Escribe aquí</p>
+                <p>⏰ <b>Hora:</b> Escribe aquí</p>
+                <p>📍 <b>Lugar:</b> Escribe aquí</p>
+                <p>👗 <b>Vestimenta:</b> Escribe aquí</p>
+            </div>
+
+            <h3>
+                ¡TE ESPERAMOS! ❤️
+            </h3>
+
+            <p>
+                Que la magia de la Navidad
+                llene nuestros corazones. ✨
+            </p>
+
+            <div style="font-size:30px">
+                🎄 🎁 ❄️ 🔔 ❤️
+            </div>
+
+        </div>
+
+        <div class="lado"></div>
+
+        <div class="mono">🎀</div>
+
+        <div class="tapa"></div>
+
+    </div>
+
+    <button id="boton" onclick="abrirCarta()">
+        🎄 ABRIR MI INVITACIÓN 🎄
+    </button>
+
+    <p class="mensaje" id="texto">
+        ❄️ Presiona para descubrir la sorpresa ❄️
+    </p>
+
+    <div class="decoraciones">
+        🦌 🎅🏻 🎄 ⭐ 🎁
+    </div>
+
+    <p style="color:#ffe6a1">
+        ✨ ¡FELICES FIESTAS! ✨
+    </p>
+
+</div>
+
+<script>
+
+// Abrir carta
+
+function abrirCarta() {
+
+    const sobre = document.getElementById("sobre");
+    const boton = document.getElementById("boton");
+    const texto = document.getElementById("texto");
+
+    sobre.classList.toggle("abierto");
+
+    if (sobre.classList.contains("abierto")) {
+
+        boton.innerHTML = "❤️ CERRAR INVITACIÓN";
+        texto.innerHTML = "🎅🏻 ¡FELIZ NAVIDAD! 🎅🏻";
+
+        lanzarConfeti();
+
+    } else {
+
+        boton.innerHTML = "🎄 ABRIR MI INVITACIÓN 🎄";
+        texto.innerHTML = "❄️ Presiona para descubrir la sorpresa ❄️";
+
+    }
+}
+
+// Nieve
+
+for (let i = 0; i < 70; i++) {
+
+    let copo = document.createElement("div");
+
+    copo.className = "nieve";
+
+    copo.innerHTML = ["❄️", "❅", "❆", "✧"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    copo.style.left = Math.random() * 100 + "vw";
+    copo.style.fontSize = (10 + Math.random() * 20) + "px";
+    copo.style.animationDuration = (4 + Math.random() * 9) + "s";
+    copo.style.animationDelay = Math.random() * 8 + "s";
+
+    document.getElementById("fondo").appendChild(copo);
+}
+
+// Confeti navideño
+
+function lanzarConfeti() {
+
+    const figuras = ["🎄", "⭐", "🎁", "❄️", "❤️", "✨", "🔔"];
+
+    for (let i = 0; i < 60; i++) {
+
+        let pieza = document.createElement("div");
+
+        pieza.className = "confeti";
+        pieza.innerHTML = figuras[
+            Math.floor(Math.random() * figuras.length)
+        ];
+
+        pieza.style.left = Math.random() * 100 + "vw";
+        pieza.style.fontSize = (15 + Math.random() * 20) + "px";
+        pieza.style.animationDuration = (2 + Math.random() * 4) + "s";
+
+        document.body.appendChild(pieza);
+
+        setTimeout(() => pieza.remove(), 6000);
+    }
+}
+
+</script>
+
+</body>
+</html>
